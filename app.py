@@ -26,44 +26,54 @@ st.set_page_config(
 # -------------------------------
 st.markdown("""
 <style>
+
+/* Main background */
 .stApp {
-    background-color: #f4f7fb;
+    background-color: #F8FAFC;
+    color: #1E293B;
 }
 
-.main-title {
-    color: #142b4a;
-    font-size: 38px;
-    font-weight: bold;
-    text-align: center;
+/* Main headings */
+h1, h2, h3 {
+    color: #142D4E !important;
 }
 
-.subtitle {
-    color: #64748b;
-    text-align: center;
-    font-size: 16px;
+/* Normal text and labels */
+p, label, span, div {
+    color: #334155;
 }
 
-div.stButton > button {
-    background-color: #142b4a;
-    color: white;
-    border-radius: 10px;
-    height: 48px;
-    width: 100%;
-    font-size: 17px;
-    font-weight: bold;
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #142D4E;
 }
 
-div.stButton > button:hover {
-    background-color: #254b78;
-    color: white;
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span {
+    color: #FFFFFF !important;
 }
 
-section[data-testid="stSidebar"] {
-    background-color: #142b4a;
+/* Input fields */
+.stSelectbox div[data-baseweb="select"],
+.stNumberInput input {
+    background-color: #FFFFFF !important;
+    color: #1E293B !important;
 }
 
-section[data-testid="stSidebar"] * {
+/* Buttons */
+.stButton button {
+    background-color: #2563EB;
     color: white !important;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Success message */
+div[data-testid="stAlert"] {
+    border-radius: 10px;
 }
 
 </style>
@@ -256,11 +266,9 @@ if st.button("Predict Loan Status"):
     # Applicant details
     with st.expander("View Applicant Details"):
 
-        st.dataframe(
-            new_applicant.drop(columns=['Loan_ID']),
-            use_container_width=True
-        )
-
+       st.table(
+        new_applicant.drop(columns=['Loan_ID'])
+    )
 # -------------------------------
 # FOOTER
 # -------------------------------
