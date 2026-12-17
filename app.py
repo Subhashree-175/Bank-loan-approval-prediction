@@ -6,7 +6,7 @@ import joblib
 # -------------------------------
 # LOAD TRAINED MODEL
 # -------------------------------
-model = joblib.load("loan_approval_model.pkl")
+model = joblib.load("loan_approval_model(1).pkl")
 
 # -------------------------------
 # PAGE CONFIGURATION
