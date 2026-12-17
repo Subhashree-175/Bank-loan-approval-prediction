@@ -6,7 +6,11 @@ import joblib
 # -------------------------------
 # LOAD TRAINED MODEL
 # -------------------------------
-model = joblib.load("loan_approval_model(1).pkl")
+from pathlib import Path
+import joblib
+
+BASE_DIR = Path(__file__).resolve().parent
+model = joblib.load(BASE_DIR / "loan_approval_model(1).pkl")
 
 # -------------------------------
 # PAGE CONFIGURATION
