@@ -170,7 +170,7 @@ div[aria-selected="true"] {
 
 [data-testid="stAlert"] {
     background-color: #DCFCE7 !important;
-    border: 1px solid #86EFAC !important;
+    border: 1px solid #000000 !important;
     border-radius: 10px !important;
 }
 
