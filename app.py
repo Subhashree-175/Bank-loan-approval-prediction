@@ -1,0 +1,273 @@
+
+import streamlit as st
+import pandas as pd
+import joblib
+
+# -------------------------------
+# LOAD TRAINED MODEL
+# -------------------------------
+model = joblib.load("loan_approval_model.pkl")
+
+# -------------------------------
+# PAGE CONFIGURATION
+# -------------------------------
+st.set_page_config(
+    page_title="Loan Approval Prediction",
+    page_icon="🏦",
+    layout="wide"
+)
+
+# -------------------------------
+# CUSTOM CSS
+# -------------------------------
+st.markdown("""
+<style>
+.stApp {
+    background-color: #f4f7fb;
+}
+
+.main-title {
+    color: #142b4a;
+    font-size: 38px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.subtitle {
+    color: #64748b;
+    text-align: center;
+    font-size: 16px;
+}
+
+div.stButton > button {
+    background-color: #142b4a;
+    color: white;
+    border-radius: 10px;
+    height: 48px;
+    width: 100%;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+div.stButton > button:hover {
+    background-color: #254b78;
+    color: white;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #142b4a;
+}
+
+section[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# -------------------------------
+# HEADER
+# -------------------------------
+st.markdown(
+    '<p class="main-title">🏦 Loan Approval Prediction</p>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<p class="subtitle">Intelligent Loan Eligibility Prediction Using Random Forest</p>',
+    unsafe_allow_html=True
+)
+
+st.divider()
+
+# -------------------------------
+# SIDEBAR
+# -------------------------------
+with st.sidebar:
+    st.title("🏦 Loan Predictor")
+
+    st.write("Machine Learning Based Loan Assessment")
+
+    st.divider()
+
+    st.subheader("About Project")
+
+    st.write("""
+    This application uses a trained
+    Random Forest Classifier to predict
+    loan approval based on applicant
+    information.
+    """)
+
+    st.divider()
+
+    st.caption("Model: Random Forest")
+    st.caption("Optimization: GridSearchCV")
+    st.caption("Accuracy: 84.55%")
+
+# -------------------------------
+# APPLICANT FORM
+# -------------------------------
+st.subheader("👤 Applicant Information")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+
+    gender = st.selectbox(
+        "Gender",
+        ["Male", "Female"]
+    )
+
+    married = st.selectbox(
+        "Marital Status",
+        ["Yes", "No"]
+    )
+
+    dependents = st.selectbox(
+        "Number of Dependents",
+        ["0", "1", "2", "3+"]
+    )
+
+    education = st.selectbox(
+        "Education",
+        ["Graduate", "Not Graduate"]
+    )
+
+with col2:
+
+    self_employed = st.selectbox(
+        "Self Employed",
+        ["No", "Yes"]
+    )
+
+    applicant_income = st.number_input(
+        "Applicant Income",
+        min_value=0,
+        value=5000
+    )
+
+    coapplicant_income = st.number_input(
+        "Coapplicant Income",
+        min_value=0,
+        value=2000
+    )
+
+    loan_amount = st.number_input(
+        "Loan Amount (Thousands)",
+        min_value=0,
+        value=150
+    )
+
+with col3:
+
+    loan_term = st.selectbox(
+        "Loan Term (Months)",
+        [360, 180, 120, 60, 240]
+    )
+
+    credit_history = st.selectbox(
+        "Credit History",
+        [1, 0],
+        format_func=lambda x: "Good (1)" if x == 1 else "Poor (0)"
+    )
+
+    property_area = st.selectbox(
+        "Property Area",
+        ["Urban", "Semiurban", "Rural"]
+    )
+
+st.divider()
+
+# -------------------------------
+# PREDICTION
+# -------------------------------
+st.subheader("🔍 Loan Prediction")
+
+if st.button("Predict Loan Status"):
+
+    new_applicant = pd.DataFrame({
+
+        'Loan_ID': ['LP001999'],
+        'Gender': [gender],
+        'Married': [married],
+        'Dependents': [dependents],
+        'Education': [education],
+        'Self_Employed': [self_employed],
+        'ApplicantIncome': [applicant_income],
+        'CoapplicantIncome': [coapplicant_income],
+        'LoanAmount': [loan_amount],
+        'Loan_Amount_Term': [loan_term],
+        'Credit_History': [credit_history],
+        'Property_Area': [property_area]
+
+    })
+
+    # Model prediction
+    prediction = model.predict(new_applicant)
+
+    probability = model.predict_proba(new_applicant)
+
+    approval_probability = probability[0][1] * 100
+    rejection_probability = probability[0][0] * 100
+
+    st.divider()
+
+    st.subheader("📊 Prediction Result")
+
+    result_col1, result_col2 = st.columns(2)
+
+    with result_col1:
+
+        st.metric(
+            "Approval Probability",
+            f"{approval_probability:.2f}%"
+        )
+
+    with result_col2:
+
+        st.metric(
+            "Rejection Probability",
+            f"{rejection_probability:.2f}%"
+        )
+
+    if prediction[0] == 1:
+
+        st.success("🎉 Loan is predicted to be APPROVED!")
+
+    else:
+
+        st.error("❌ Loan is predicted to be REJECTED!")
+
+    # Probability visualization
+    st.write("### Prediction Probability")
+
+    st.progress(int(approval_probability))
+
+    st.caption(
+        "Approval probability is the model's estimated probability, "
+        "not a guarantee of actual bank approval."
+    )
+
+    # Applicant details
+    with st.expander("View Applicant Details"):
+
+        st.dataframe(
+            new_applicant.drop(columns=['Loan_ID']),
+            use_container_width=True
+        )
+
+# -------------------------------
+# FOOTER
+# -------------------------------
+st.divider()
+
+st.markdown(
+    """
+    <div style="text-align:center; color:#64748b;">
+        Loan Approval Prediction System |
+        Built using Python, Scikit-learn & Streamlit
+    </div>
+    """,
+    unsafe_allow_html=True
+)
