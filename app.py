@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent
 model = joblib.load(BASE_DIR / "Bankapproval.pkl")
 
 # -------------------------------
-# PAGE CONFIGURATION
+# PAGE CONFIGURATIONhttps://github.com/Subhashree-175/Bank-loan-approval-prediction/edit/main/app.py
 # -------------------------------
 st.set_page_config(
     page_title="Loan Approval Prediction",
@@ -175,7 +175,7 @@ div[aria-selected="true"] {
 }
 
 [data-testid="stAlert"] p {
-    color: #166534 !important;
+    color: #FFFFFF !important;
 }
 
 /* ==============================
@@ -417,8 +417,8 @@ st.divider()
 st.markdown(
     """
     <div style="text-align:center; color:#64748b;">
-        Loan Approval Prediction System |
-        Built using Python, Scikit-learn & Streamlit
+        Loan Approval Prediction System 
+        
     </div>
     """,
     unsafe_allow_html=True
