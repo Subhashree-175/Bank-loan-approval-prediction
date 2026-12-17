@@ -27,23 +27,30 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Main background */
+/* ==============================
+   MAIN APP BACKGROUND
+================================= */
+
 .stApp {
     background-color: #F8FAFC;
-    color: #1E293B;
+    color: #000000;
 }
 
 /* Main headings */
-h1, h2, h3 {
+h1, h2, h3, h4 {
     color: #142D4E !important;
+    font-weight: 700;
 }
 
-/* Normal text and labels */
-p, label, span, div {
-    color: #334155;
+/* Normal text */
+p, label {
+    color: #000000 !important;
 }
 
-/* Sidebar */
+/* ==============================
+   SIDEBAR
+================================= */
+
 [data-testid="stSidebar"] {
     background-color: #142D4E;
 }
@@ -56,29 +63,140 @@ p, label, span, div {
     color: #FFFFFF !important;
 }
 
-/* Input fields */
-.stSelectbox div[data-baseweb="select"],
+/* ==============================
+   SELECTBOX / DROPDOWN
+================================= */
+
+/* Dropdown input box */
+.stSelectbox [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+}
+
+/* Selected dropdown text */
+.stSelectbox [data-baseweb="select"] *,
+.stSelectbox input {
+    color: #000000 !important;
+}
+
+/* Dropdown menu */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"] {
+    background-color: #FFFFFF !important;
+}
+
+/* Dropdown options */
+[role="option"] {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+/* Dropdown hover */
+[role="option"]:hover {
+    background-color: #E2E8F0 !important;
+    color: #000000 !important;
+}
+
+/* ==============================
+   NUMBER INPUT
+================================= */
+
 .stNumberInput input {
     background-color: #FFFFFF !important;
-    color: #1E293B !important;
+    color: #000000 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
 }
 
-/* Buttons */
+/* Number input buttons */
+.stNumberInput button {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+/* Input labels */
+.stSelectbox label,
+.stNumberInput label {
+    color: #000000 !important;
+    font-weight: 500;
+}
+
+/* ==============================
+   BUTTONS
+================================= */
+
 .stButton button {
-    background-color: #2563EB;
-    color: white !important;
-    border-radius: 8px;
-    border: none;
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
 }
 
-/* Success message */
-div[data-testid="stAlert"] {
-    border-radius: 10px;
+.stButton button:hover {
+    background-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+}
+
+/* ==============================
+   SUCCESS MESSAGE
+================================= */
+
+[data-testid="stAlert"] {
+    background-color: #DCFCE7 !important;
+    border: 1px solid #86EFAC !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #166534 !important;
+}
+
+/* ==============================
+   EXPANDER
+================================= */
+
+[data-testid="stExpander"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stExpander"] summary {
+    color: #000000 !important;
+}
+
+/* ==============================
+   TABLE
+================================= */
+
+[data-testid="stTable"] {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+/* ==============================
+   PROGRESS BAR
+================================= */
+
+.stProgress > div > div > div {
+    background-color: #2563EB !important;
+}
+
+/* ==============================
+   DIVIDER
+================================= */
+
+hr {
+    border-color: #CBD5E1 !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
-
 # -------------------------------
 # HEADER
 # -------------------------------
