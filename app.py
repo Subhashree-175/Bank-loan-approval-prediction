@@ -67,36 +67,58 @@ p, label {
    SELECTBOX / DROPDOWN
 ================================= */
 
-/* Dropdown input box */
-.stSelectbox [data-baseweb="select"] > div {
+
+/* Main dropdown box */
+div[data-baseweb="select"] {
     background-color: #FFFFFF !important;
-    color: #000000 !important;
-    border: 1px solid #CBD5E1 !important;
     border-radius: 8px !important;
 }
 
-/* Selected dropdown text */
-.stSelectbox [data-baseweb="select"] *,
-.stSelectbox input {
+/* Dropdown control */
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+/* Selected value */
+div[data-baseweb="select"] span {
+    color: #000000 !important;
+    background-color: transparent !important;
+}
+
+/* Dropdown arrow */
+div[data-baseweb="select"] svg {
+    fill: #000000 !important;
     color: #000000 !important;
 }
 
-/* Dropdown menu */
-[data-baseweb="popover"],
-[data-baseweb="menu"],
-[role="listbox"] {
+/* Dropdown popup */
+div[data-baseweb="popover"] {
     background-color: #FFFFFF !important;
 }
 
 /* Dropdown options */
-[role="option"] {
+div[role="listbox"],
+div[role="option"] {
     background-color: #FFFFFF !important;
     color: #000000 !important;
 }
 
-/* Dropdown hover */
-[role="option"]:hover {
+/* Hover option */
+div[role="option"]:hover {
     background-color: #E2E8F0 !important;
+    color: #000000 !important;
+}
+
+/* Selected dropdown option */
+div[aria-selected="true"] {
+    background-color: #DBEAFE !important;
+    color: #000000 !important;
+}
+
+/* Dropdown labels */
+.stSelectbox label {
     color: #000000 !important;
 }
 
